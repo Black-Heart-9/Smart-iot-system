@@ -1,0 +1,31 @@
+SMART IoT ELECTRICAL FAULT DETECTION SYSTEM — V6.2 PIN MAP
+
+Target board: ESP32 DevKit V1 (30-pin)
+
+SENSOR INPUTS
+GPIO32  <- ACS712 OUT through a verified voltage divider / signal conditioner
+GPIO34  <- Input-voltage sensor signal through a verified divider
+GPIO35  <- Output-voltage sensor signal through a verified divider
+
+20x4 I2C LCD
+GPIO21  -> SDA (use a suitable level shifter if the LCD backpack pulls SDA to 5 V)
+GPIO22  -> SCL (use a suitable level shifter if the LCD backpack pulls SCL to 5 V)
+
+INDICATORS / CONTROL
+GPIO16  -> Green LED through a current-limiting resistor
+GPIO17  -> Yellow LED through a current-limiting resistor
+GPIO23  -> Red LED through a current-limiting resistor
+GPIO25  -> Buzzer driver transistor input through a suitable base resistor
+GPIO26  -> Relay module IN (firmware assumes active-LOW; verify your exact module)
+
+IMPORTANT
+- This firmware currently uses three LEDs. GPIO27 and GPIO14 are not used by this source.
+- Never connect 5 V or 12 V directly to an ESP32 GPIO/ADC pin. ADC signal must remain within 0–3.3 V.
+- ACS712 module supply and sensitivity depend on the exact board. Check its output and condition it before GPIO32.
+- Verify the voltage sensor board's actual VCC/GND/S pin labels and its output range.
+- If the LCD backpack has 5 V I2C pull-ups, use a suitable bidirectional level shifter.
+- The relay control polarity may differ by module. Firmware assumes LOW = relay ON and HIGH = relay OFF.
+- Select the fuse based on the adapter, wire gauge and load; do not assume a holder's printed 32 A rating is the correct fuse.
+
+POWER / SAFETY
+Use only an isolated low-voltage 12 V DC demonstration supply. Never connect this project to household 230 V AC mains. Never create a real short circuit; use software simulation. Relay output is not certified automatic protection.
